@@ -1,0 +1,28 @@
+---
+description: When a weekly paper-proposal PR is still open, update that PR instead of opening another one.
+alwaysApply: true
+---
+
+# Weekly paper proposals stay on one open PR
+
+Applies to the Monday paper-alerts run in this repo.
+
+Do not open a second pull request that edits `inbox/pending.csv` or `inbox/seen.csv` while an earlier weekly proposal PR is still open. That pair of files conflicts.
+
+Before writing inbox files:
+
+1. List open PRs into `main` whose title starts with `Weekly paper proposals` or that change `inbox/pending.csv`.
+2. If none are open, write this week's rows and open one new PR. Leave `paper-library.csv` unchanged.
+3. If one or more are open, update only the latest (most recently updated). Check out its head branch. Do not open another PR.
+
+On that branch, `inbox/pending.csv` must contain:
+
+- every still-unreviewed row from that PR
+- every pending row from any older open weekly-proposal PR
+- this week's new papers only (skip DOI or normalized title already in `paper-library.csv`, `inbox/seen.csv`, or those pending rows)
+
+Append the new rows to `inbox/seen.csv`. Add `inbox/snapshots/YYYY-MM-DD.csv` for this week. Do not overwrite an existing snapshot.
+
+Push to the same branch and update the PR body with the carried-forward count and the new count.
+
+After those rows are on the latest PR, close each older open weekly-proposal PR with a comment that its papers moved there. Do not close any other PR.

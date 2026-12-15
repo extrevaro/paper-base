@@ -16,6 +16,6 @@ Canonical paper library as CSV, plus a weekly inbox so unreviewed alerts are not
 ## Weekly flow
 
 1. Monday 06:00 Europe/Madrid: read Gmail folder `Paper alerts`, rank against Zotero topics, append **new** papers only.
-2. Write `inbox/pending.csv` and a snapshot; open a PR.
+2. If a weekly proposal PR is still open, push onto that PR: `inbox/pending.csv` keeps the previous unreviewed rows and adds this week's papers. If none is open, open one PR. Do not open a second PR that edits `inbox/pending.csv` or `inbox/seen.csv`.
 3. You edit `paper-library.csv` (merge keepers from pending) and commit.
 4. After that commit on `main`, new rows are added to Zotero (DOI as duplicate key).
